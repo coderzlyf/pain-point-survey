@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      What's Your Biggest Headache? — Help Us Build the Right Solution
+    </title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Inter:wght@400;500&display=swap");
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #f0f2f5;
+        --card: #ffffff;
+        --ink: #111827;
+        --ink2: #374151;
+        --muted: #9ca3af;
+        --border: #e5e7eb;
+        --accent: #f97316;
+        --accent-light: #fff7ed;
+        --accent-border: #fed7aa;
+        --green: #16a34a;
+        --green-bg: #f0fdf4;
+        --red: #dc2626;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+      }
+
+      .hero {
+        background: var(--ink);
+        padding: 3.5rem 1.5rem 3rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-blob {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.12;
+      }
+      .blob1 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent);
+        top: -100px;
+        right: -80px;
+      }
+      .blob2 {
+        width: 200px;
+        height: 200px;
+        background: #facc15;
+        bottom: -80px;
+        left: -60px;
+      }
+      .badge {
+        display: inline-block;
+        background: rgba(249, 115, 22, 0.15);
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 100px;
+        border: 1px solid rgba(249, 115, 22, 0.3);
+        margin-bottom: 1.25rem;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-title {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        font-weight: 700;
+        color: white;
+        line-height: 1.15;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-title .hl {
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 15px;
+        color: #9ca3af;
+        max-width: 480px;
+        margin: 0 auto 1.5rem;
+        line-height: 1.7;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        position: relative;
+        z-index: 1;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: #6b7280;
+        margin-top: 2px;
+      }
+
+      .prog-bar-wrap {
+        background: #1f2937;
+        padding: 10px 1.5rem;
+      }
+      .prog-inner {
+        max-width: 680px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .prog-track {
+        flex: 1;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .prog-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 4px;
+        transition: width 0.4s ease;
+        width: 0%;
+      }
+      .prog-text {
+        font-size: 12px;
+        color: #6b7280;
+        white-space: nowrap;
+      }
+
+      .form-wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+
+      .sec-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 2rem 0 1rem;
+      }
+      .sec-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--accent);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        flex-shrink: 0;
+      }
+      .sec-title {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--ink2);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .card:focus-within {
+        border-color: var(--accent-border);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.08);
+      }
+      .card.has-error {
+        border-color: var(--red);
+      }
+
+      .q-num {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--accent);
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+      .q-label {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 4px;
+        line-height: 1.5;
+        display: block;
+      }
+      .q-hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 14px;
+        line-height: 1.5;
+      }
+      .req {
+        color: var(--accent);
+      }
+      .err-msg {
+        font-size: 12px;
+        color: var(--red);
+        margin-top: 6px;
+        display: none;
+      }
+
+      .opts {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--ink2);
+        transition: all 0.12s;
+        user-select: none;
+        line-height: 1.4;
+      }
+      .opt:hover {
+        border-color: var(--accent-border);
+        background: var(--accent-light);
+      }
+      .opt.selected {
+        border-color: var(--accent);
+        background: var(--accent-light);
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .opt input {
+        accent-color: var(--accent);
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+
+      textarea,
+      input[type="text"],
+      input[type="email"] {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        line-height: 1.6;
+      }
+      textarea:focus,
+      input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        background: white;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .char-count {
+        font-size: 11px;
+        color: var(--muted);
+        text-align: right;
+        margin-top: 4px;
+      }
+
+      .tag-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .tag {
+        padding: 7px 14px;
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        font-size: 13px;
+        color: var(--ink2);
+        cursor: pointer;
+        transition: all 0.12s;
+        user-select: none;
+      }
+      .tag:hover {
+        border-color: var(--accent-border);
+        background: var(--accent-light);
+        color: var(--accent);
+      }
+      .tag.selected {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+        font-weight: 500;
+      }
+
+      .submit-area {
+        margin-top: 2rem;
+      }
+      .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 500;
+        font-family: "Syne", sans-serif;
+        cursor: pointer;
+        transition: opacity 0.15s, transform 0.1s;
+      }
+      .submit-btn:hover {
+        opacity: 0.88;
+      }
+      .submit-btn:active {
+        transform: scale(0.98);
+      }
+      .submit-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .req-note {
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      /* Duplicate alert banner */
+      .dup-banner {
+        display: none;
+        background: #fef3c7;
+        border: 1px solid #fcd34d;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1rem;
+        font-size: 14px;
+        color: #92400e;
+        line-height: 1.6;
+      }
+      .dup-banner strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      /* Already submitted screen */
+      .already-screen {
+        display: none;
+        max-width: 500px;
+        margin: 3rem auto;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+      .already-icon {
+        font-size: 48px;
+        margin-bottom: 1rem;
+      }
+      .already-title {
+        font-family: "Syne", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 0.75rem;
+      }
+      .already-body {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .success-screen {
+        display: none;
+        max-width: 500px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 4rem 1.5rem;
+      }
+      .success-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--green-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        margin: 0 auto 1.5rem;
+      }
+      .success-title {
+        font-family: "Syne", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 0.75rem;
+      }
+      .success-body {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+      }
+      .share-btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background: var(--ink);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "Inter", sans-serif;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .share-btn:hover {
+        opacity: 0.8;
+      }
+      .copy-msg {
+        font-size: 12px;
+        color: var(--green);
+        margin-top: 8px;
+        min-height: 18px;
+      }
+
+      .sending-msg {
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 10px;
+        display: none;
+      }
+
+      @media (max-width: 480px) {
+        .hero-stats {
+          gap: 1.2rem;
+        }
+        .card {
+          padding: 1rem 1.1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div class="hero-blob blob1"></div>
+      <div class="hero-blob blob2"></div>
+      <div class="badge">2 min survey</div>
+      <h1 class="hero-title">
+        What's your biggest <span class="hl">daily headache?</span>
+      </h1>
+      <p class="hero-desc">
+        We're researching real problems people face every day — to build a tool
+        that actually fixes them. Your honest answers shape what we build next.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">10</div>
+          <div class="stat-label">Questions</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2 min</div>
+          <div class="stat-label">To complete</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Anonymous</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prog-bar-wrap">
+      <div class="prog-inner">
+        <div class="prog-track">
+          <div class="prog-fill" id="prog-fill"></div>
+        </div>
+        <span class="prog-text" id="prog-text">0 of 7 answered</span>
+      </div>
+    </div>
+
+    <!-- Already submitted screen -->
+    <div class="already-screen" id="already-screen">
+      <div class="already-icon">🙏</div>
+      <h2 class="already-title">You've already responded!</h2>
+      <p class="already-body">
+        We already have your feedback saved. Each person can submit once to keep
+        the results fair.<br /><br />But you can still help — share the link
+        with others!
+      </p>
+      <br />
+      <button class="share-btn" onclick="copyLink()">
+        📋 Copy survey link
+      </button>
+      <p class="copy-msg" id="copy-msg2"></p>
+    </div>
+
+    <div class="form-wrap" id="form-wrap">
+      <!-- EMAIL FIRST — used for duplicate check -->
+      <div class="sec-head" style="margin-top: 0.5rem">
+        <div class="sec-icon">📧</div>
+        <span class="sec-title">Your email (duplicate check)</span>
+      </div>
+
+      <div class="card" id="card-email">
+        <p class="q-num">Required</p>
+        <label class="q-label"
+          >Your email address <span class="req">*</span></label
+        >
+        <p class="q-hint">
+          Used only to prevent duplicate submissions — we won't spam you. One
+          response per person.
+        </p>
+        <input
+          type="email"
+          id="email"
+          placeholder="your@email.com"
+          oninput="checkDuplicate(); updateProgress()"
+        />
+        <p class="err-msg" id="err-email">
+          Please enter a valid email address.
+        </p>
+        <div class="dup-banner" id="dup-banner">
+          <strong>⚠️ You've already submitted a response!</strong>
+          This email has already been used to submit a response. Each person can
+          respond only once to keep the data accurate.
+        </div>
+      </div>
+
+      <!-- Section 1 -->
+      <div class="sec-head">
+        <div class="sec-icon">👤</div>
+        <span class="sec-title">About you</span>
+      </div>
+
+      <div class="card" id="card-q1">
+        <p class="q-num">Q1</p>
+        <label class="q-label"
+          >What age group are you in? <span class="req">*</span></label
+        >
+        <div class="opts">
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q1"
+              onchange="optChanged(this)"
+              value="Under 18"
+            />
+            Under 18</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q1"
+              onchange="optChanged(this)"
+              value="18–24"
+            />
+            18 – 24</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q1"
+              onchange="optChanged(this)"
+              value="25–34"
+            />
+            25 – 34</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q1"
+              onchange="optChanged(this)"
+              value="35–44"
+            />
+            35 – 44</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q1"
+              onchange="optChanged(this)"
+              value="45+"
+            />
+            45 and above</label
+          >
+        </div>
+        <p class="err-msg" id="err-q1">Please select your age group.</p>
+      </div>
+
+      <div class="card" id="card-q2">
+        <p class="q-num">Q2</p>
+        <label class="q-label"
+          >What best describes your daily life?
+          <span class="req">*</span></label
+        >
+        <div class="opts">
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q2"
+              onchange="optChanged(this)"
+              value="Student"
+            />
+            Student</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q2"
+              onchange="optChanged(this)"
+              value="Working professional"
+            />
+            Working professional</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q2"
+              onchange="optChanged(this)"
+              value="Freelancer/self-employed"
+            />
+            Freelancer / self-employed</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q2"
+              onchange="optChanged(this)"
+              value="Homemaker"
+            />
+            Homemaker</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q2"
+              onchange="optChanged(this)"
+              value="Business owner"
+            />
+            Business owner</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q2"
+              onchange="optChanged(this)"
+              value="Job seeker"
+            />
+            Job seeker</label
+          >
+        </div>
+        <p class="err-msg" id="err-q2">Please select an option.</p>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="sec-head">
+        <div class="sec-icon">😤</div>
+        <span class="sec-title">Your pain points</span>
+      </div>
+
+      <div class="card" id="card-q3">
+        <p class="q-num">Q3</p>
+        <label class="q-label"
+          >Which areas of daily life frustrate you the most?
+          <span class="req">*</span></label
+        >
+        <p class="q-hint">Select all that apply — be honest!</p>
+        <div class="tag-grid" id="q3-tags">
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >🏥 Healthcare & appointments</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >💰 Managing money & budgets</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >📦 Shopping & deliveries</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >🚗 Transport & commuting</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >📚 Learning new skills</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >🍽️ Food & meal planning</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >🏠 Home maintenance & repairs</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >💼 Finding jobs or freelance work</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >🧾 Government paperwork & forms</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >🤝 Networking & finding people</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >📅 Scheduling & time management</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >😴 Sleep & health tracking</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >📱 Too many apps, too much info</span
+          >
+          <span class="tag" onclick="toggleTag(this,'q3')"
+            >👨‍👩‍👧 Parenting & family tasks</span
+          >
+        </div>
+        <p class="err-msg" id="err-q3">Please select at least one area.</p>
+      </div>
+
+      <div class="card" id="card-q4">
+        <p class="q-num">Q4</p>
+        <label class="q-label"
+          >Describe your single biggest daily frustration in your own words
+          <span class="req">*</span></label
+        >
+        <p class="q-hint">
+          This is the most important question — be as specific as possible.
+        </p>
+        <textarea
+          id="q4"
+          maxlength="700"
+          placeholder="E.g. Every time I need to book a doctor appointment, I have to call multiple clinics, wait on hold…"
+          oninput="charCount('q4','cc4'); updateProgress()"
+        ></textarea>
+        <p class="char-count" id="cc4">0 / 700</p>
+        <p class="err-msg" id="err-q4">
+          Please describe your frustration (at least 30 characters).
+        </p>
+      </div>
+
+      <div class="card" id="card-q5">
+        <p class="q-num">Q5</p>
+        <label class="q-label"
+          >How often does this frustration affect you?
+          <span class="req">*</span></label
+        >
+        <div class="opts">
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q5"
+              onchange="optChanged(this)"
+              value="Multiple times a day"
+            />
+            Multiple times a day</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q5"
+              onchange="optChanged(this)"
+              value="Daily"
+            />
+            Daily</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q5"
+              onchange="optChanged(this)"
+              value="A few times a week"
+            />
+            A few times a week</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q5"
+              onchange="optChanged(this)"
+              value="Weekly"
+            />
+            Weekly</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q5"
+              onchange="optChanged(this)"
+              value="Monthly"
+            />
+            Monthly or less</label
+          >
+        </div>
+        <p class="err-msg" id="err-q5">Please select an option.</p>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="sec-head">
+        <div class="sec-icon">🔍</div>
+        <span class="sec-title">Current workarounds</span>
+      </div>
+
+      <div class="card" id="card-q6">
+        <p class="q-num">Q6</p>
+        <label class="q-label"
+          >How do you currently deal with this problem?
+          <span class="req">*</span></label
+        >
+        <div class="opts">
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q6"
+              onchange="optChanged(this)"
+              value="I use an existing app"
+            />
+            I use an existing app or tool (but it's not great)</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q6"
+              onchange="optChanged(this)"
+              value="I do it manually"
+            />
+            I do it manually — takes too much time</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q6"
+              onchange="optChanged(this)"
+              value="I ask someone else"
+            />
+            I ask someone else to handle it</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q6"
+              onchange="optChanged(this)"
+              value="I just avoid it"
+            />
+            I just avoid or ignore it</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q6"
+              onchange="optChanged(this)"
+              value="No solution yet"
+            />
+            I haven't found any good solution yet</label
+          >
+        </div>
+        <p class="err-msg" id="err-q6">Please select an option.</p>
+      </div>
+
+      <div class="card">
+        <p class="q-num">Q7</p>
+        <label class="q-label"
+          >What's missing from the current solution?
+          <span style="color: var(--muted); font-size: 13px; font-weight: 400"
+            >(optional)</span
+          ></label
+        >
+        <textarea
+          id="q7"
+          maxlength="400"
+          placeholder="E.g. Too complicated, no local language support, too expensive…"
+          oninput="charCount('q7','cc7')"
+        ></textarea>
+        <p class="char-count" id="cc7">0 / 400</p>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="sec-head">
+        <div class="sec-icon">💡</div>
+        <span class="sec-title">Your ideal solution</span>
+      </div>
+
+      <div class="card" id="card-q8">
+        <p class="q-num">Q8</p>
+        <label class="q-label"
+          >If a magic app could solve this perfectly, what would it do?
+          <span class="req">*</span></label
+        >
+        <p class="q-hint">
+          Dream big — don't worry about whether it's technically possible.
+        </p>
+        <textarea
+          id="q8"
+          maxlength="600"
+          placeholder="E.g. It would show me all available doctors nearby, let me book instantly in my language…"
+          oninput="charCount('q8','cc8'); updateProgress()"
+        ></textarea>
+        <p class="char-count" id="cc8">0 / 600</p>
+        <p class="err-msg" id="err-q8">
+          Please describe your ideal solution (at least 20 characters).
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="q-num">Q9</p>
+        <label class="q-label"
+          >Would you pay for a solution that truly solved this?
+          <span style="color: var(--muted); font-size: 13px; font-weight: 400"
+            >(optional)</span
+          ></label
+        >
+        <div class="opts">
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q9"
+              onchange="optChanged(this)"
+              value="Yes, happily"
+            />
+            Yes — I'd pay if it actually works</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q9"
+              onchange="optChanged(this)"
+              value="Maybe, depends on price"
+            />
+            Maybe — depends on the price</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q9"
+              onchange="optChanged(this)"
+              value="Only if free"
+            />
+            Only if it's free</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q9"
+              onchange="optChanged(this)"
+              value="Not sure"
+            />
+            Not sure</label
+          >
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="q-num">Q10</p>
+        <label class="q-label"
+          >Want to be notified when we build the solution?
+          <span style="color: var(--muted); font-size: 13px; font-weight: 400"
+            >(optional)</span
+          ></label
+        >
+        <p class="q-hint">
+          Same email as above is fine — we'll only reach out about the product.
+        </p>
+        <input
+          type="text"
+          id="q10"
+          placeholder="Confirm or enter another email…"
+        />
+      </div>
+
+      <div class="submit-area">
+        <button class="submit-btn" id="submit-btn" onclick="submitForm()">
+          Submit my pain point →
+        </button>
+        <p class="sending-msg" id="sending-msg">⏳ Sending your response…</p>
+        <p class="req-note">
+          <span class="req">*</span> Required fields must be filled before
+          submitting.
+        </p>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-icon">🙌</div>
+      <h2 class="success-title">You're a legend!</h2>
+      <p class="success-body">
+        Your pain point has been saved. Every response helps us figure out what
+        to build — something that genuinely makes life easier.<br /><br />Share
+        this with friends so we get more voices!
+      </p>
+      <button class="share-btn" onclick="copyLink()">
+        📋 Copy link to share
+      </button>
+      <p class="copy-msg" id="copy-msg"></p>
+    </div>
+
+    <script>
+      // ── CONFIG ──────────────────────────────────────────────────────────────────
+      // REPLACE THIS with your own Formspree endpoint after signing up at formspree.io
+      // Step: go to formspree.io → New Form → copy the endpoint URL and paste below
+      const FORMSPREE_URL = "https://formspree.io/f/xykqwabl";
+      // ────────────────────────────────────────────────────────────────────────────
+
+      const STORAGE_KEY = "survey_submitted_emails";
+      const tagSelections = { q3: [] };
+
+      // On page load — check if this browser already submitted
+      window.addEventListener("DOMContentLoaded", () => {
+        // We can't check by email yet (user hasn't typed it),
+        // but we can show the already-screen if ANY email was submitted from this device
+        const submitted = getSubmittedEmails();
+        if (submitted.length > 0) {
+          document.getElementById("form-wrap").style.display = "none";
+          document.getElementById("already-screen").style.display = "block";
+        }
+      });
+
+      function getSubmittedEmails() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch {
+          return [];
+        }
+      }
+      function saveEmail(email) {
+        const list = getSubmittedEmails();
+        if (!list.includes(email.toLowerCase())) list.push(email.toLowerCase());
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function checkDuplicate() {
+        const email = (document.getElementById("email").value || "")
+          .trim()
+          .toLowerCase();
+        const submitted = getSubmittedEmails();
+        const banner = document.getElementById("dup-banner");
+        const btn = document.getElementById("submit-btn");
+        if (email && submitted.includes(email)) {
+          banner.style.display = "block";
+          btn.disabled = true;
+          btn.textContent = "Already submitted";
+        } else {
+          banner.style.display = "none";
+          btn.disabled = false;
+          btn.textContent = "Submit my pain point →";
+        }
+      }
+
+      function optChanged(input) {
+        input
+          .closest(".opts")
+          .querySelectorAll(".opt")
+          .forEach((o) => {
+            o.classList.toggle("selected", o.querySelector("input").checked);
+          });
+        updateProgress();
+      }
+
+      function toggleTag(el, group) {
+        el.classList.toggle("selected");
+        const val = el.textContent.trim();
+        const arr = tagSelections[group];
+        const idx = arr.indexOf(val);
+        if (idx > -1) arr.splice(idx, 1);
+        else arr.push(val);
+        const card = document.getElementById("card-q3");
+        if (arr.length > 0) {
+          card.classList.remove("has-error");
+          document.getElementById("err-q3").style.display = "none";
+        }
+        updateProgress();
+      }
+
+      function charCount(id, ccId) {
+        const el = document.getElementById(id);
+        document.getElementById(ccId).textContent =
+          el.value.length + " / " + el.maxLength;
+      }
+
+      function updateProgress() {
+        let done = 0;
+        const emailVal = (document.getElementById("email").value || "").trim();
+        if (emailVal.includes("@")) done++;
+        if (document.querySelector('input[name="q1"]:checked')) done++;
+        if (document.querySelector('input[name="q2"]:checked')) done++;
+        if (tagSelections.q3.length > 0) done++;
+        if ((document.getElementById("q4").value || "").trim().length >= 30)
+          done++;
+        if (document.querySelector('input[name="q5"]:checked')) done++;
+        if (document.querySelector('input[name="q6"]:checked')) done++;
+        if ((document.getElementById("q8").value || "").trim().length >= 20)
+          done++;
+        const total = 8;
+        const pct = Math.round((done / total) * 100);
+        document.getElementById("prog-fill").style.width = pct + "%";
+        document.getElementById("prog-text").textContent =
+          done + " of " + total + " answered";
+      }
+
+      function showErr(cardId, errId) {
+        const c = document.getElementById(cardId);
+        const e = document.getElementById(errId);
+        if (c) c.classList.add("has-error");
+        if (e) {
+          e.style.display = "block";
+          e.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+      function clearErr(cardId, errId) {
+        const c = document.getElementById(cardId);
+        const e = document.getElementById(errId);
+        if (c) c.classList.remove("has-error");
+        if (e) e.style.display = "none";
+      }
+
+      async function submitForm() {
+        const email = (document.getElementById("email").value || "").trim();
+        let valid = true;
+
+        // Validate email
+        if (!email || !email.includes("@") || !email.includes(".")) {
+          showErr("card-email", "err-email");
+          valid = false;
+        } else clearErr("card-email", "err-email");
+        if (!document.querySelector('input[name="q1"]:checked')) {
+          if (valid) showErr("card-q1", "err-q1");
+          valid = false;
+        } else clearErr("card-q1", "err-q1");
+        if (!document.querySelector('input[name="q2"]:checked')) {
+          if (valid) showErr("card-q2", "err-q2");
+          valid = false;
+        } else clearErr("card-q2", "err-q2");
+        if (tagSelections.q3.length === 0) {
+          if (valid) showErr("card-q3", "err-q3");
+          valid = false;
+        } else clearErr("card-q3", "err-q3");
+        if ((document.getElementById("q4").value || "").trim().length < 30) {
+          if (valid) showErr("card-q4", "err-q4");
+          valid = false;
+        } else clearErr("card-q4", "err-q4");
+        if (!document.querySelector('input[name="q5"]:checked')) {
+          if (valid) showErr("card-q5", "err-q5");
+          valid = false;
+        } else clearErr("card-q5", "err-q5");
+        if (!document.querySelector('input[name="q6"]:checked')) {
+          if (valid) showErr("card-q6", "err-q6");
+          valid = false;
+        } else clearErr("card-q6", "err-q6");
+        if ((document.getElementById("q8").value || "").trim().length < 20) {
+          if (valid) showErr("card-q8", "err-q8");
+          valid = false;
+        } else clearErr("card-q8", "err-q8");
+        if (!valid) return;
+
+        // Double-check duplicate
+        if (getSubmittedEmails().includes(email.toLowerCase())) {
+          document.getElementById("dup-banner").style.display = "block";
+          document
+            .getElementById("dup-banner")
+            .scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        // Collect all answers
+        const data = {
+          email: email,
+          age_group:
+            document.querySelector('input[name="q1"]:checked')?.value || "",
+          daily_life:
+            document.querySelector('input[name="q2"]:checked')?.value || "",
+          pain_areas: tagSelections.q3.join(", "),
+          biggest_frustration: document.getElementById("q4").value,
+          frequency:
+            document.querySelector('input[name="q5"]:checked')?.value || "",
+          current_workaround:
+            document.querySelector('input[name="q6"]:checked')?.value || "",
+          missing_from_current: document.getElementById("q7").value,
+          ideal_solution: document.getElementById("q8").value,
+          would_pay:
+            document.querySelector('input[name="q9"]:checked')?.value ||
+            "Not answered",
+          notify_email: document.getElementById("q10").value,
+          submitted_at: new Date().toLocaleString(),
+        };
+
+        // Show sending state
+        const btn = document.getElementById("submit-btn");
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        document.getElementById("sending-msg").style.display = "block";
+
+        try {
+          const res = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(data),
+          });
+
+          if (res.ok) {
+            // Save email to localStorage to block future duplicates from this device
+            saveEmail(email);
+            document.getElementById("form-wrap").style.display = "none";
+            document.getElementById("success-screen").style.display = "block";
+            document.getElementById("prog-fill").style.width = "100%";
+            document.getElementById("prog-text").textContent =
+              "8 of 8 answered";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            btn.disabled = false;
+            btn.textContent = "Submit my pain point →";
+            document.getElementById("sending-msg").style.display = "none";
+            alert(
+              "Something went wrong. Please check your Formspree setup and try again."
+            );
+          }
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = "Submit my pain point →";
+          document.getElementById("sending-msg").style.display = "none";
+          alert(
+            "Network error. Please check your internet connection and try again."
+          );
+        }
+      }
+
+      function copyLink() {
+        navigator.clipboard
+          .writeText(window.location.href)
+          .then(() => {
+            document.getElementById("copy-msg") &&
+              (document.getElementById("copy-msg").textContent =
+                "✅ Link copied! Share on WhatsApp, Instagram, or email.");
+            document.getElementById("copy-msg2") &&
+              (document.getElementById("copy-msg2").textContent =
+                "✅ Link copied! Share on WhatsApp, Instagram, or email.");
+          })
+          .catch(() => {
+            const msg = "Copy the URL from your browser address bar.";
+            document.getElementById("copy-msg") &&
+              (document.getElementById("copy-msg").textContent = msg);
+            document.getElementById("copy-msg2") &&
+              (document.getElementById("copy-msg2").textContent = msg);
+          });
+      }
+    </script>
+  </body>
+</html>
